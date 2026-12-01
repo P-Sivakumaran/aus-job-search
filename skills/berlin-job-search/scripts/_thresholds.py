@@ -17,6 +17,28 @@ VISA_KEYS = (
 REQUIRED_KEYS = frozenset((*VISA_KEYS, "chancenkarte", "minimum_wage", "minijob"))
 
 
+AU_DATA_PATH = Path(__file__).resolve().parent.parent / "assets" / "thresholds-au.json"
+AU_VISA_KEYS = ("au_csit", "au_ssit")
+# Superannuation guarantee rate (ATO), used only to back out base salary from
+# "including super" figures. 12% from 1 July 2025.
+AU_SUPER_RATE = 0.12
+
+
+@lru_cache(maxsize=1)
+def load_au_thresholds() -> list[dict[str, Any]]:
+    return json.loads(AU_DATA_PATH.read_text(encoding="utf-8"))
+
+
+def official_amounts_au(as_of: dt.date) -> dict[str, float]:
+    """Latest official amount effective on or before as_of. Australian
+    thresholds run on the financial year from 1 July, not the calendar year."""
+    amounts = {}
+    for row in sorted(load_au_thresholds(), key=lambda row: row["effective_from"]):
+        if dt.date.fromisoformat(row["effective_from"]) <= as_of and row["status"] == "official":
+            amounts[row["key"]] = row["amount"]
+    return amounts
+
+
 @lru_cache(maxsize=1)
 def load_thresholds() -> list[dict[str, Any]]:
     return json.loads(DATA_PATH.read_text(encoding="utf-8"))

@@ -87,6 +87,8 @@ def make_job(
         "salary": salary_text(salary) or (analysis.get("salary") or {}).get("raw"),
         "ad_language": analysis.get("ad_language", "unknown"),
         "german_required": analysis.get("german_required", "unknown"),
+        "work_rights": (analysis.get("work_rights") or {}).get("requirement", "unknown"),
+        "clearance": (analysis.get("work_rights") or {}).get("clearance"),
         "integrity": analysis.get("integrity", {"ok": True, "issues": []}),
     }
     if include_description:
@@ -1070,17 +1072,27 @@ def source_status_line(source: str, status: dict[str, Any]) -> str:
     return line
 
 
-def format_markdown(jobs: list[dict[str, Any]], statuses: dict[str, dict[str, Any]]) -> str:
+def format_markdown(
+    jobs: list[dict[str, Any]], statuses: dict[str, dict[str, Any]], country: str = "de",
+) -> str:
     rows = []
     for job in jobs:
+        if country == "au":
+            # Australian ads: the work-rights requirement replaces the German-language column.
+            requirement = job.get("work_rights") or "unknown"
+            if job.get("clearance"):
+                requirement += " ({} clearance)".format(job["clearance"])
+        else:
+            requirement = job.get("german_required")
         rows.append([
             job.get("title"), job.get("company"), job.get("location"), job.get("posted") or "",
             "yes" if job.get("remote") is True else "no" if job.get("remote") is False else "unknown",
-            job.get("german_required"), job.get("source"), job.get("url"),
+            requirement, job.get("source"), job.get("url"),
             "yes" if job.get("new") else "no",
         ])
     table = markdown_table(
-        ["Title", "Company", "Location", "Posted", "Remote", "German", "Source", "URL", "New"],
+        ["Title", "Company", "Location", "Posted", "Remote", "Work rights" if country == "au" else "German",
+         "Source", "URL", "New"],
         rows,
     )
     statuses_text = "\n".join("- " + source_status_line(source, status) for source, status in statuses.items())
@@ -1307,7 +1319,7 @@ def main() -> int:
                      "integrity_issues": json_text(job.get("integrity", {}).get("issues", []), indent=None)} for job in jobs]
         output = csv_text(csv_jobs, fields)
     else:
-        output = format_markdown(jobs, statuses)
+        output = format_markdown(jobs, statuses, location_country(args.where))
     write_output(output, args.out)
     for source, status in statuses.items():
         print(source_status_line(source, status), file=sys.stderr)

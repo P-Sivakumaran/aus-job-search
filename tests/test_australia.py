@@ -188,5 +188,21 @@ class AdzunaTests(unittest.TestCase):
         self.assertEqual(kept, [job])
 
 
+class AustralianOutputTests(unittest.TestCase):
+    def test_job_records_carry_work_rights(self):
+        job = search.make_job("ats", "Engineer", "Co", "Canberra", "https://x/1",
+                              description="Must hold a Baseline clearance.")
+        self.assertEqual((job["work_rights"], job["clearance"]), ("citizen", "Baseline"))
+
+    def test_markdown_swaps_german_column_for_work_rights(self):
+        job = {"title": "Engineer", "company": "Co", "location": "Canberra", "posted": "2026-12-01",
+               "remote": False, "german_required": "unknown", "work_rights": "citizen",
+               "clearance": "NV1", "source": "ats", "url": "https://x/1", "new": True}
+        au = search.format_markdown([job], {}, "au")
+        self.assertIn("Work rights", au)
+        self.assertIn("citizen (NV1 clearance)", au)
+        self.assertIn("| German |", search.format_markdown([job], {}))
+
+
 if __name__ == "__main__":
     unittest.main()
