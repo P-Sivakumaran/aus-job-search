@@ -195,6 +195,40 @@ class AdzunaTests(unittest.TestCase):
         self.assertEqual(kept, [job])
 
 
+class LimitFairShareTests(unittest.TestCase):
+    def jobs(self, source, count, day):
+        return [
+            {"source": source, "title": "Engineer {}".format(i), "company": "{} {}".format(source, i),
+             "location": "Sydney", "url": "https://{}.example/{}".format(source, i), "posted": day}
+            for i in range(count)
+        ]
+
+    def run_limited(self, limit):
+        results = {
+            "adzuna": self.jobs("adzuna", 50, "2026-12-02"),
+            "ats": self.jobs("ats", 5, "2026-11-20"),
+            "linkedin": self.jobs("linkedin", 5, "2026-11-25"),
+        }
+        fetchers = {name: (lambda a, name=name: (results.get(name, []), [])) for name in SOURCE_FETCHERS}
+        with patch.dict(search.SOURCE_FETCHERS, fetchers, clear=True), \
+                patch.object(search, "filter_jobs", lambda jobs, a: jobs):
+            return search.run_search({
+                "what": "engineer", "where": "Sydney", "sources": "adzuna,ats,linkedin", "limit": limit,
+            })["jobs"]
+
+    def test_limit_keeps_every_source(self):
+        jobs = self.run_limited(15)
+        counts = {source: sum(1 for job in jobs if job["source"] == source) for source in ("adzuna", "ats", "linkedin")}
+        self.assertEqual(counts, {"adzuna": 5, "ats": 5, "linkedin": 5})
+
+    def test_output_is_still_newest_first(self):
+        posted = [job["posted"] for job in self.run_limited(15)]
+        self.assertEqual(posted, sorted(posted, reverse=True))
+
+    def test_no_truncation_means_no_change(self):
+        self.assertEqual(len(self.run_limited(100)), 60)
+
+
 class AustralianOutputTests(unittest.TestCase):
     def test_job_records_carry_work_rights(self):
         job = search.make_job("ats", "Engineer", "Co", "Canberra", "https://x/1",
