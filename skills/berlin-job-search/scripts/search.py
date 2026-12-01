@@ -497,6 +497,25 @@ def mark_seen_jobs(
     return [job for job, _, _ in selected]
 
 
+def interleave_sources(jobs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Order jobs by taking one from each source in turn, each source newest first.
+
+    --limit then keeps a fair share from every source. Sorting by date alone let
+    one high-volume source (Adzuna: 145 fresh Sydney jobs) push out the rest.
+    """
+    queues: dict[str, list[dict[str, Any]]] = {}
+    for job in jobs:
+        queues.setdefault(str(job.get("source") or ""), []).append(job)
+    ordered: list[dict[str, Any]] = []
+    depth = 0
+    while len(ordered) < len(jobs):
+        for queue in queues.values():
+            if depth < len(queue):
+                ordered.append(queue[depth])
+        depth += 1
+    return ordered
+
+
 def filter_jobs(jobs: list[dict[str, Any]], args: argparse.Namespace) -> list[dict[str, Any]]:
     cutoff = dt.date.today() - dt.timedelta(days=args.days) if args.days else None
     query_words = [word.casefold() for word in re.findall(r"\w+", args.what)]
@@ -1237,7 +1256,10 @@ def run_search(params: dict[str, Any]) -> dict[str, Any]:
         job.pop("_tags", None)
     unique = deduplicate_jobs(all_jobs)
     unique = sorted(unique, key=lambda job: job.get("posted") or "", reverse=True)
-    unique = mark_seen_jobs(unique, args.seen_file, args.only_new, args.limit)
+    order = {id(job): index for index, job in enumerate(unique)}
+    unique = mark_seen_jobs(interleave_sources(unique), args.seen_file, args.only_new, args.limit)
+    # Back to newest first; ties keep their original order.
+    unique.sort(key=lambda job: order[id(job)])
     meta = {
         "query": {
             "what": args.what, "where": args.where, "radius": args.radius, "days": args.days,
