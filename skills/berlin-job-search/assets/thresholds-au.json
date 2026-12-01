@@ -1,0 +1,42 @@
+[
+ {
+  "key": "au_csit",
+  "label": "Core Skills Income Threshold (482 Core Skills stream, 186 ENS)",
+  "unit": "AUD gross/year, excl. super and non-monetary benefits",
+  "amount": 76515,
+  "effective_from": "2025-07-01",
+  "status": "official",
+  "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/sponsoring-workers/nominating-a-position/salary-requirements",
+  "checked_at": "2026-12-02"
+ },
+ {
+  "key": "au_csit",
+  "label": "Core Skills Income Threshold (482 Core Skills stream, 186 ENS)",
+  "unit": "AUD gross/year, excl. super and non-monetary benefits",
+  "amount": 79423,
+  "effective_from": "2026-07-01",
+  "status": "official",
+  "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/sponsoring-workers/nominating-a-position/salary-requirements",
+  "checked_at": "2026-12-02"
+ },
+ {
+  "key": "au_ssit",
+  "label": "Specialist Skills Income Threshold (482 Specialist Skills stream)",
+  "unit": "AUD gross/year, excl. super and non-monetary benefits",
+  "amount": 141210,
+  "effective_from": "2025-07-01",
+  "status": "official",
+  "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/sponsoring-workers/nominating-a-position/salary-requirements",
+  "checked_at": "2026-12-02"
+ },
+ {
+  "key": "au_ssit",
+  "label": "Specialist Skills Income Threshold (482 Specialist Skills stream)",
+  "unit": "AUD gross/year, excl. super and non-monetary benefits",
+  "amount": 146576,
+  "effective_from": "2026-07-01",
+  "status": "official",
+  "source_url": "https://immi.homeaffairs.gov.au/visas/employing-and-sponsoring-someone/sponsoring-workers/nominating-a-position/salary-requirements",
+  "checked_at": "2026-12-02"
+ }
+]

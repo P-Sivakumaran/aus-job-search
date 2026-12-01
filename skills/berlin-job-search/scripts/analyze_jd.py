@@ -11,6 +11,7 @@ from typing import Any, Optional
 
 from _common import json_text, strip_html, write_output
 from _thresholds import VISA_KEYS, official_amounts
+from analyze_au import analyze_au
 
 GERMAN_STOPWORDS = set(
     "aber als am an auch auf aus bei das dass dem den der des die doch durch ein eine "
@@ -124,7 +125,8 @@ AGENCY_PATTERNS = [
 ]
 
 MONEY_NUMBER = r"(?<![A-Za-z])(?<!\d)(?:\d{1,3}(?:[.,]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)"
-MONEY_TOKEN = r"(?:€\s*)?" + MONEY_NUMBER + r"\s*k?(?![A-Za-z])\s*(?:€|euro|eur)?"
+# "$" and "AUD" amounts are Australian dollars; this skill targets Germany and Australia.
+MONEY_TOKEN = r"(?:(?:€|A\$|AU\$|\$|AUD\s)\s*)?" + MONEY_NUMBER + r"\s*k?(?![A-Za-z])\s*(?:€|euro|eur|aud)?"
 RANGE_PATTERNS = (
     re.compile(r"\bzwischen\s+(?P<left>" + MONEY_TOKEN + r")\s+und\s+(?P<right>" + MONEY_TOKEN + r")", re.I),
     re.compile(r"\bfrom\s+(?P<left>" + MONEY_TOKEN + r")\s+to\s+(?P<right>" + MONEY_TOKEN + r")", re.I),
@@ -135,7 +137,7 @@ RANGE_PATTERNS = (
 SINGLE_RE = re.compile(MONEY_TOKEN, re.I)
 PAY_CONTEXT = re.compile(
     r"\b(?:salary|gehalt|jahresgehalt|monatsgehalt|vergütung|verguetung|verdienst|"
-    r"bezahlung|lohn|stundenlohn|entgelt|compensation|pay|brutto|gross|base|range|ote)\b"
+    r"bezahlung|lohn|stundenlohn|entgelt|compensation|pay|brutto|gross|base|range|ote|package|remuneration|per\s+annum)\b"
     r"|(?:per\s+hour|an\s+hour|hourly|pro\s+stunde|/h\b|/stunde\b)",
     re.I,
 )
@@ -149,7 +151,7 @@ NON_SALARY_ITEM = re.compile(
 PAY_PERIODS = {
     "hour": re.compile(r"\b(?:per hour|an hour|hourly|stunde|stundenlohn|pro stunde)\b|/\s*(?:h|hour|stunde)\b"),
     "month": re.compile(r"\b(?:per month|monthly|monatlich|pro monat|im monat|monatsgehalt)\b|/\s*(?:month|monat)\b"),
-    "year": re.compile(r"\b(?:per year|a year|annual(?:ly)?|yearly|jährlich|jaehrlich|jahr|jahresgehalt)\b|/\s*(?:year|jahr)\b"),
+    "year": re.compile(r"\b(?:per year|a year|annual(?:ly)?|yearly|per annum|p\.a\.?|jährlich|jaehrlich|jahr|jahresgehalt)(?![a-z])|/\s*(?:year|jahr)\b"),
 }
 WEEKLY_HOURS = re.compile(
     r"(?<![\d.,])\b(?P<qualifier>(?:up to|bis zu|at least|mindestens|max(?:imal)?\.?|ca\.?|"
@@ -480,7 +482,7 @@ def _agency_experience_mention(text: str, start: int) -> bool:
 
 
 def parse_amount(value: str) -> Optional[float]:
-    token = re.sub(r"(?i)\b(?:euro|eur)\b|€|\s", "", value).casefold()
+    token = re.sub(r"(?i)\b(?:euro|eur|aud)\b|€|a?u?\$|\s", "", value).casefold()
     is_k = token.endswith("k")
     if is_k:
         token = token[:-1]
@@ -577,7 +579,8 @@ def _salary_details(text: str) -> tuple[Optional[dict[str, Any]], Optional[float
         minimum, maximum = sorted((left, right))
         has_pay_context = pay_distance is not None and pay_distance <= 100
         has_k_suffix = bool(re.search(r"\d\s*k\b", raw, re.I))
-        has_currency = bool(re.search(r"€|\b(?:eur|euro)\b", raw, re.I))
+        is_aud = bool(re.search(r"\$|\baud\b", raw, re.I))
+        has_currency = is_aud or bool(re.search(r"€|\b(?:eur|euro)\b", raw, re.I))
         if not (has_pay_context or has_k_suffix or (has_currency and maximum >= 1000)):
             continue
 
@@ -604,7 +607,7 @@ def _salary_details(text: str) -> tuple[Optional[dict[str, Any]], Optional[float
         salary = {
             "min": minimum,
             "max": maximum,
-            "currency": "EUR",
+            "currency": "AUD" if is_aud else "EUR",
             "period": period,
             "annual_min": minimum * factor,
             "annual_max": maximum * factor,
@@ -806,6 +809,7 @@ def analyze(
         "agency_or_temp": bool(agency_matches),
         "agency_evidence": agency_matches,
         "benefits_signals": benefits_of(text),
+        **analyze_au(text, salary, reference_date),
     }
 
 

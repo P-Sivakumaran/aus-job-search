@@ -1,0 +1,282 @@
+[
+  {
+    "name": "Canva",
+    "ats": "smartrecruiters",
+    "slug": "canva",
+    "career_page": "https://careers.smartrecruiters.com/canva",
+    "city": "Sydney",
+    "description": "Online design platform headquartered in Sydney.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Culture Amp",
+    "ats": "greenhouse",
+    "slug": "cultureamp",
+    "career_page": "https://job-boards.greenhouse.io/cultureamp",
+    "city": "Melbourne",
+    "description": "Employee experience and HR software.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Airwallex",
+    "ats": "ashby",
+    "slug": "airwallex",
+    "career_page": "https://jobs.ashbyhq.com/airwallex",
+    "city": "Melbourne",
+    "description": "Global payments and financial infrastructure.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Buildkite",
+    "ats": "greenhouse",
+    "slug": "buildkite",
+    "career_page": "https://job-boards.greenhouse.io/buildkite",
+    "city": "Melbourne",
+    "description": "CI/CD platform for software teams.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Immutable",
+    "ats": "lever",
+    "slug": "immutable",
+    "career_page": "https://jobs.lever.co/immutable",
+    "city": "Sydney",
+    "description": "Web3 gaming platform.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Octopus Deploy",
+    "ats": "greenhouse",
+    "slug": "octopusdeploy",
+    "career_page": "https://job-boards.greenhouse.io/octopusdeploy",
+    "city": "Brisbane",
+    "description": "Deployment automation software.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Block (Afterpay, Square)",
+    "ats": "greenhouse",
+    "slug": "block",
+    "career_page": "https://job-boards.greenhouse.io/block",
+    "city": "Sydney",
+    "description": "Payments company behind Afterpay, Square and Cash App.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Zip Co",
+    "ats": "ashby",
+    "slug": "zip",
+    "career_page": "https://jobs.ashbyhq.com/zip",
+    "city": "Sydney",
+    "description": "Buy-now-pay-later and consumer finance.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Eucalyptus",
+    "ats": "greenhouse",
+    "slug": "eucalyptus",
+    "career_page": "https://job-boards.greenhouse.io/eucalyptus",
+    "city": "Sydney",
+    "description": "Digital health company (Juniper, Pilot, Software).",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Relevance AI",
+    "ats": "ashby",
+    "slug": "relevanceai",
+    "career_page": "https://jobs.ashbyhq.com/relevanceai",
+    "city": "Sydney",
+    "description": "Platform for building AI agent workforces.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Lorikeet",
+    "ats": "ashby",
+    "slug": "lorikeet",
+    "career_page": "https://jobs.ashbyhq.com/lorikeet",
+    "city": "Sydney",
+    "description": "AI customer support agents.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Xero",
+    "ats": "ashby",
+    "slug": "xero",
+    "career_page": "https://jobs.ashbyhq.com/xero",
+    "city": "Melbourne",
+    "description": "Cloud accounting software for small businesses.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Judo Bank",
+    "ats": "smartrecruiters",
+    "slug": "judobank",
+    "career_page": "https://careers.smartrecruiters.com/judobank",
+    "city": "Melbourne",
+    "description": "Business bank for SMEs.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Prospa",
+    "ats": "greenhouse",
+    "slug": "prospa",
+    "career_page": "https://job-boards.greenhouse.io/prospa",
+    "city": "Sydney",
+    "description": "Small-business lending and banking.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Up",
+    "ats": "ashby",
+    "slug": "up",
+    "career_page": "https://jobs.ashbyhq.com/up",
+    "city": "Melbourne",
+    "description": "Digital bank (Bendigo and Adelaide Bank).",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "SEEK",
+    "ats": "smartrecruiters",
+    "slug": "seek",
+    "career_page": "https://careers.smartrecruiters.com/seek",
+    "city": "Melbourne",
+    "description": "Employment marketplace, headquartered in Cremorne, Melbourne.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "SiteMinder",
+    "ats": "ashby",
+    "slug": "siteminder",
+    "career_page": "https://jobs.ashbyhq.com/siteminder",
+    "city": "Sydney",
+    "description": "Hotel commerce platform.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Mable",
+    "ats": "lever",
+    "slug": "mable",
+    "career_page": "https://jobs.lever.co/mable",
+    "city": "Sydney",
+    "description": "Marketplace for disability and aged-care support workers.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Q-CTRL",
+    "ats": "lever",
+    "slug": "q-ctrl",
+    "career_page": "https://jobs.lever.co/q-ctrl",
+    "city": "Sydney",
+    "description": "Quantum control infrastructure software.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Dovetail",
+    "ats": "ashby",
+    "slug": "dovetail",
+    "career_page": "https://jobs.ashbyhq.com/dovetail",
+    "city": "Sydney",
+    "description": "Customer insights and research platform.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Anthropic",
+    "ats": "greenhouse",
+    "slug": "anthropic",
+    "career_page": "https://job-boards.greenhouse.io/anthropic",
+    "city": "Sydney",
+    "description": "AI safety and research company; Sydney office.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "OpenAI",
+    "ats": "ashby",
+    "slug": "openai",
+    "career_page": "https://jobs.ashbyhq.com/openai",
+    "city": "Sydney",
+    "description": "AI research and products; Sydney office.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Stripe",
+    "ats": "greenhouse",
+    "slug": "stripe",
+    "career_page": "https://job-boards.greenhouse.io/stripe",
+    "city": "Sydney",
+    "description": "Payments infrastructure; Sydney office.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Datadog",
+    "ats": "greenhouse",
+    "slug": "datadog",
+    "career_page": "https://job-boards.greenhouse.io/datadog",
+    "city": "Sydney",
+    "description": "Monitoring and security platform; Sydney and Melbourne offices.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Cloudflare",
+    "ats": "greenhouse",
+    "slug": "cloudflare",
+    "career_page": "https://job-boards.greenhouse.io/cloudflare",
+    "city": "Sydney",
+    "description": "Network and security services; Sydney office and remote Australia roles.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Vercel",
+    "ats": "greenhouse",
+    "slug": "vercel",
+    "career_page": "https://job-boards.greenhouse.io/vercel",
+    "city": "Sydney",
+    "description": "Frontend cloud platform; remote roles in Australia.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Linear",
+    "ats": "ashby",
+    "slug": "linear",
+    "career_page": "https://jobs.ashbyhq.com/linear",
+    "city": "Sydney",
+    "description": "Issue tracking software; remote roles in Australia.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  },
+  {
+    "name": "Notion",
+    "ats": "ashby",
+    "slug": "notion",
+    "career_page": "https://jobs.ashbyhq.com/notion",
+    "city": "Sydney",
+    "description": "Connected workspace software; Sydney office.",
+    "country": "AU",
+    "verified_at": "2026-12-02"
+  }
+]
