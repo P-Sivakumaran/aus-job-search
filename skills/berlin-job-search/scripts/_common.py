@@ -374,6 +374,61 @@ CITY_ALIASES = {
         "geo_id": "100423791",
         "variants": ("Hannover", "Hanover"),
     },
+    # Australia. LinkedIn geo IDs come from LinkedIn's public GEO typeahead,
+    # checked 2026-12-02. "ba" is unused outside Germany and mirrors the name.
+    "sydney": {
+        "key": "sydney", "country": "au", "canonical": "Sydney", "ba": "Sydney",
+        "linkedin": "Sydney, New South Wales, Australia", "geo_id": "104769905",
+        "variants": ("Sydney",),
+    },
+    "melbourne": {
+        "key": "melbourne", "country": "au", "canonical": "Melbourne", "ba": "Melbourne",
+        "linkedin": "Melbourne, Victoria, Australia", "geo_id": "100992797",
+        "variants": ("Melbourne",),
+    },
+    "brisbane": {
+        "key": "brisbane", "country": "au", "canonical": "Brisbane", "ba": "Brisbane",
+        "linkedin": "Brisbane, Queensland, Australia", "geo_id": "104468365",
+        "variants": ("Brisbane",),
+    },
+    "perth": {
+        "key": "perth", "country": "au", "canonical": "Perth", "ba": "Perth",
+        "linkedin": "Perth, Western Australia, Australia", "geo_id": "103392068",
+        "variants": ("Perth",),
+    },
+    "adelaide": {
+        "key": "adelaide", "country": "au", "canonical": "Adelaide", "ba": "Adelaide",
+        "linkedin": "Adelaide, South Australia, Australia", "geo_id": "107042567",
+        "variants": ("Adelaide",),
+    },
+    "canberra": {
+        "key": "canberra", "country": "au", "canonical": "Canberra", "ba": "Canberra",
+        "linkedin": "Canberra, Australian Capital Territory, Australia", "geo_id": "106089960",
+        "variants": ("Canberra",),
+    },
+    "gold-coast": {
+        "key": "gold-coast", "country": "au", "canonical": "Gold Coast", "ba": "Gold Coast",
+        "linkedin": "Gold Coast, Queensland, Australia", "geo_id": "106365606",
+        "variants": ("Gold Coast",),
+    },
+    "hobart": {
+        "key": "hobart", "country": "au", "canonical": "Hobart", "ba": "Hobart",
+        "linkedin": "Hobart, Tasmania, Australia", "geo_id": "101413980",
+        "variants": ("Hobart",),
+    },
+    "darwin": {
+        "key": "darwin", "country": "au", "canonical": "Darwin", "ba": "Darwin",
+        "linkedin": "Darwin, Northern Territory, Australia", "geo_id": "102342003",
+        "variants": ("Darwin",),
+    },
+    "australia": {
+        "key": "australia", "country": "au", "canonical": "Australia", "ba": "Australia",
+        "linkedin": "Australia", "geo_id": "101452733",
+        # Two-letter state codes WA, SA and NT are left out: "WA" also means Washington.
+        "variants": ("Australia", "AU", "NSW", "VIC", "QLD", "ACT", "TAS",
+                     "New South Wales", "Queensland", "Western Australia", "South Australia",
+                     "Tasmania", "Northern Territory", "Australian Capital Territory"),
+    },
     "germany": {
         "key": "germany",
         "canonical": "Germany",
@@ -401,6 +456,31 @@ def city_alias(value: Any) -> Optional[dict[str, Any]]:
             if normalized == candidate or normalized.startswith(candidate + " "):
                 return alias
     return None
+
+
+def location_country(value: Any) -> str:
+    """ISO country code for a --where value: "au" for Australian places, else "de"."""
+    alias = city_alias(value)
+    return str(alias.get("country", "de")) if alias else "de"
+
+
+def secret(env_name: str, keychain_service: str) -> Optional[str]:
+    """An API credential from the environment, else the macOS login Keychain."""
+    value = os.environ.get(env_name, "").strip()
+    if value:
+        return value
+    if sys.platform != "darwin":
+        return None
+    try:
+        result = subprocess.run(
+            ["security", "find-generic-password", "-a", os.environ.get("USER", ""), "-s", keychain_service, "-w"],
+            capture_output=True, text=True, timeout=10, check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if result.returncode != 0:
+        return None
+    return result.stdout.strip() or None
 
 
 def ba_location_name(value: Any) -> str:

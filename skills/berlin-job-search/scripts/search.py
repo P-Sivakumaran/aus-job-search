@@ -23,6 +23,7 @@ from _common import (
     disabled_sources,
     json_text,
     linkedin_location_and_geo_id,
+    location_country,
     markdown_table,
     normalize_identity as normalized_key,
     plain,
@@ -30,6 +31,7 @@ from _common import (
     request_bytes,
     request_json,
     salary_text,
+    secret,
     source_date as iso_date,
     warn_data_dir_protection,
     write_output,
@@ -38,10 +40,15 @@ from analyze_jd import analyze, employment_type_from_title
 from tracker import APPLIED_STATUSES, read_rows, tracker_path
 
 DEFAULT_COMPANIES = Path(__file__).resolve().parent.parent / "assets" / "companies.json"
+DEFAULT_COMPANIES_AU = Path(__file__).resolve().parent.parent / "assets" / "companies-au.json"
 DISABLED_SOURCES = frozenset(disabled_sources())
 DEFAULT_SOURCES = tuple(
     source for source in ("dailyberlinjobs", "ba", "arbeitnow", "ats", "linkedin")
     if source not in DISABLED_SOURCES
+)
+# Used when --where is an Australian place and --sources is left at its default.
+AU_DEFAULT_SOURCES = tuple(
+    source for source in ("ats", "linkedin", "adzuna") if source not in DISABLED_SOURCES
 )
 TITLE_MATCH_STOP_WORDS = frozenset({
     "senior", "junior", "sr", "jr", "lead", "head", "principal", "werkstudent",
@@ -510,7 +517,9 @@ def filter_jobs(jobs: list[dict[str, Any]], args: argparse.Namespace) -> list[di
                 pass
         if city:
             location = (job.get("location") or "").casefold()
-            broad_remote = args.remote and any(token in location for token in ("germany", "remote", "deutschland"))
+            broad_remote = args.remote and any(
+                token in location for token in ("germany", "remote", "deutschland", "australia")
+            )
             if not city_location_matches(city, job.get("location")) and not broad_remote:
                 continue
         if not getattr(args, "title_match", False):
@@ -956,6 +965,62 @@ def fetch_arbeitnow_source(args: argparse.Namespace) -> tuple[list[dict[str, Any
     return jobs, errors
 
 
+ADZUNA_URL = "https://api.adzuna.com/v1/api/jobs/au/search/{page}"
+
+
+def parse_adzuna(payload: dict[str, Any], include_description: bool = False) -> list[dict[str, Any]]:
+    jobs = []
+    for item in payload.get("results", []):
+        salary = None
+        # Adzuna estimates a salary when the ad has none; only keep stated ones.
+        if str(item.get("salary_is_predicted", "1")) == "0" and item.get("salary_min"):
+            salary = {"min": round(float(item["salary_min"])), "currency": "AUD"}
+            if item.get("salary_max"):
+                salary["max"] = round(float(item["salary_max"]))
+        contract = [str(item.get(key)) for key in ("contract_time", "contract_type") if item.get(key)]
+        jobs.append(make_job(
+            "adzuna", item.get("title"), (item.get("company") or {}).get("display_name"),
+            (item.get("location") or {}).get("display_name"), item.get("redirect_url"), item.get("created"),
+            employment_type=", ".join(contract) or None, salary=salary,
+            description=item.get("description"), include_description=include_description,
+            job_id="adzuna:{}".format(item.get("id")) if item.get("id") else None,
+        ))
+    return jobs
+
+
+def fetch_adzuna(args: argparse.Namespace) -> tuple[list[dict[str, Any]], list[str]]:
+    """Adzuna Australia. Needs a free key from developer.adzuna.com, read from
+    ADZUNA_APP_ID / ADZUNA_APP_KEY or the Keychain items adzuna-app-id / adzuna-app-key."""
+    app_id = secret("ADZUNA_APP_ID", "adzuna-app-id")
+    app_key = secret("ADZUNA_APP_KEY", "adzuna-app-key")
+    if not app_id or not app_key:
+        return [], ["skipped: no Adzuna key (set ADZUNA_APP_ID and ADZUNA_APP_KEY, or Keychain adzuna-app-id / adzuna-app-key)"]
+    jobs: list[dict[str, Any]] = []
+    errors: list[str] = []
+    where = canonical_location_name(args.where) if args.where else ""
+    for page in range(1, args.max_pages + 1):
+        params = {
+            "app_id": app_id, "app_key": app_key, "what": args.what,
+            "results_per_page": 50, "content-type": "application/json", "sort_by": "date",
+        }
+        if where and where != "Australia":
+            params["where"] = where
+            params["distance"] = args.radius
+        if args.days:
+            params["max_days_old"] = args.days
+        try:
+            payload = request_json(ADZUNA_URL.format(page=page) + "?" + urllib.parse.urlencode(params))
+        except Exception as error:
+            # The key travels in the query string; never let it into a status line.
+            errors.append("page {}: {}".format(page, str(error).replace(app_key, "***").replace(app_id, "***")))
+            break
+        page_jobs = parse_adzuna(payload, args.with_description)
+        jobs.extend(page_jobs)
+        if len(payload.get("results", [])) < 50:
+            break
+    return jobs, errors
+
+
 SOURCE_FETCHERS = {
     "dailyberlinjobs": fetch_dailyberlinjobs,
     "ba": fetch_ba_source,
@@ -963,6 +1028,7 @@ SOURCE_FETCHERS = {
     "ats": fetch_ats,
     "linkedin": fetch_linkedin,
     "freehire": fetch_freehire,
+    "adzuna": fetch_adzuna,
 }
 SOURCE_FETCHERS = {
     source: fetcher for source, fetcher in SOURCE_FETCHERS.items()
@@ -1050,6 +1116,12 @@ def run_search(params: dict[str, Any]) -> dict[str, Any]:
     }
     values.update(params)
     args = argparse.Namespace(**values)
+    if location_country(args.where) == "au":
+        # German boards return nothing for Australian places; switch defaults only.
+        if str(args.sources) == ",".join(DEFAULT_SOURCES):
+            args.sources = ",".join(AU_DEFAULT_SOURCES)
+        if str(args.companies) == str(DEFAULT_COMPANIES):
+            args.companies = str(DEFAULT_COMPANIES_AU)
 
     if not str(args.what or "").strip():
         raise ValueError("--what must not be empty")
