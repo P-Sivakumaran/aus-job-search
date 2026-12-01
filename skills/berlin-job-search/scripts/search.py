@@ -968,6 +968,7 @@ def fetch_arbeitnow_source(args: argparse.Namespace) -> tuple[list[dict[str, Any
 
 
 ADZUNA_URL = "https://api.adzuna.com/v1/api/jobs/au/search/{page}"
+ADZUNA_MIN_ANNUAL = 10000
 
 
 def parse_adzuna(payload: dict[str, Any], include_description: bool = False) -> list[dict[str, Any]]:
@@ -975,7 +976,10 @@ def parse_adzuna(payload: dict[str, Any], include_description: bool = False) -> 
     for item in payload.get("results", []):
         salary = None
         # Adzuna estimates a salary when the ad has none; only keep stated ones.
-        if str(item.get("salary_is_predicted", "1")) == "0" and item.get("salary_min"):
+        # Stated values under 10,000 are ambiguous: "$180k" arrives as 180 and a
+        # $1,075 day rate as 1075, so they are dropped rather than guessed.
+        if (str(item.get("salary_is_predicted", "1")) == "0"
+                and float(item.get("salary_min") or 0) >= ADZUNA_MIN_ANNUAL):
             salary = {"min": round(float(item["salary_min"])), "currency": "AUD"}
             if item.get("salary_max"):
                 salary["max"] = round(float(item["salary_max"]))
@@ -1002,7 +1006,9 @@ def fetch_adzuna(args: argparse.Namespace) -> tuple[list[dict[str, Any]], list[s
     where = canonical_location_name(args.where) if args.where else ""
     for page in range(1, args.max_pages + 1):
         params = {
-            "app_id": app_id, "app_key": app_key, "what": args.what,
+            # title_only matches the job title, like the ATS source; "what" matches
+            # anywhere in the ad (748 vs 204 Sydney "software engineer" hits, 2026-12-02).
+            "app_id": app_id, "app_key": app_key, "title_only": args.what,
             "results_per_page": 50, "content-type": "application/json", "sort_by": "date",
         }
         if where and where != "Australia":

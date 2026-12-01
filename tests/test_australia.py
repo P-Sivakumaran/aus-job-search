@@ -149,6 +149,13 @@ class AdzunaTests(unittest.TestCase):
         self.assertEqual(first["employment_type"], "full_time, permanent")
         self.assertIsNone(second["salary"])
 
+    def test_small_stated_salaries_are_dropped_as_ambiguous(self):
+        payload = {"results": [
+            dict(ADZUNA_PAYLOAD["results"][0], id="k", salary_min=180, salary_max=240),
+            dict(ADZUNA_PAYLOAD["results"][0], id="d", salary_min=1075, salary_max=1075),
+        ]}
+        self.assertEqual([job["salary"] for job in parse_adzuna(payload)], [None, None])
+
     def test_missing_key_skips_without_a_request(self):
         with patch.object(search, "secret", return_value=None), patch.object(search, "request_json") as request:
             jobs, errors = fetch_adzuna(args())
@@ -164,7 +171,7 @@ class AdzunaTests(unittest.TestCase):
         self.assertEqual((len(jobs), errors), (2, []))
         url = request.call_args.args[0]
         self.assertTrue(url.startswith("https://api.adzuna.com/v1/api/jobs/au/search/1?"))
-        for part in ("where=Sydney", "distance=10", "max_days_old=3", "what=software+engineer"):
+        for part in ("where=Sydney", "distance=10", "max_days_old=3", "title_only=software+engineer"):
             self.assertIn(part, url)
 
     def test_whole_country_search_sends_no_where(self):
