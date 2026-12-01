@@ -4,7 +4,7 @@
 
 **Ein KI-Jobcoach, der weiß, wie Recruiting in Deutschland funktioniert.** Berlin zuerst, deutschlandweit.
 
-[![CI](https://github.com/umutyesildal/berlin-job-search/actions/workflows/ci.yml/badge.svg)](https://github.com/umutyesildal/berlin-job-search/actions/workflows/ci.yml)
+[![CI](https://github.com/P-Sivakumaran/aus-job-search/actions/workflows/ci.yml/badge.svg)](https://github.com/P-Sivakumaran/aus-job-search/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![skills.sh](https://skills.sh/b/umutyesildal/berlin-job-search)](https://skills.sh/umutyesildal/berlin-job-search)
 
