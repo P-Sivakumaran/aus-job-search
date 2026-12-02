@@ -14,6 +14,15 @@ import render_doc
 
 
 class AtsCheckTests(unittest.TestCase):
+    def test_plain_text_job_ad_is_read(self):
+        # The skill saves pasted ads as posting.txt; --jd must accept it.
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "posting.txt"
+            path.write_text("Senior Backend Engineer\nGo, PostgreSQL, Kafka", encoding="utf-8")
+            text, pages = ats_check.extract_text(path)
+        self.assertIn("Kafka", text)
+        self.assertIsNone(pages)
+
     def test_keyword_derivation_uses_repeated_terms_and_technical_tokens(self):
         jd = (
             "Python services use PostgreSQL, Docker, and Kubernetes. "
