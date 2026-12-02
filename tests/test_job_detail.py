@@ -55,7 +55,7 @@ class JobDetailTests(unittest.TestCase):
              {"jobs": [{"jobUrl": ashby.replace("42", "41")},
                        {"jobUrl": ashby, "title": "Working Student Engineer", "descriptionHtml": description,
                         "location": "Berlin", "employmentType": "Full-time", "publishedAt": "2025-01-02",
-                        "compensation": {"minValue": 30000, "maxValue": 35000}}]}, "30000–35000 EUR"),
+                        "compensation": {"minValue": 30000, "maxValue": 35000, "currency": "EUR"}}]}, "30000–35000 EUR"),
         )
         for address, endpoint, payload, salary in cases:
             with self.subTest(address=address), \

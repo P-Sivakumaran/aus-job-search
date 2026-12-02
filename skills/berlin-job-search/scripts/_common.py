@@ -669,19 +669,33 @@ def request_json(url: str, *, headers: Optional[dict[str, str]] = None) -> Any:
     return json.loads(body.decode("utf-8-sig"))
 
 
+ASHBY_INTERVALS = {"1 MONTH": "month", "1 WEEK": "week", "1 DAY": "day", "1 HOUR": "hour"}
+
+
 def salary_text(value: Any) -> Optional[str]:
     if value is None:
         return None
     if isinstance(value, dict):
+        # Ashby: {"summaryComponents": [{"compensationType": "Salary", ...}], "compensationTierSummary": "$150K – $250K"}
+        components = value.get("summaryComponents")
+        if isinstance(components, list):
+            pay = next((c for c in components if isinstance(c, dict) and c.get("compensationType") == "Salary"
+                        and (c.get("minValue") is not None or c.get("maxValue") is not None)), None)
+            if pay:
+                text = salary_text(pay)
+                period = ASHBY_INTERVALS.get(str(pay.get("interval") or "").upper())
+                return "{} per {}".format(text, period) if text and period else text
         minimum = value.get("minValue") or value.get("min")
         maximum = value.get("maxValue") or value.get("max")
-        currency = value.get("currency") or value.get("currencyCode") or "EUR"
+        # Only a stated currency: guessing one would turn Australian dollars into euros.
+        currency = value.get("currency") or value.get("currencyCode")
+        suffix = " {}".format(currency) if currency else ""
         if minimum is not None and maximum is not None:
-            value = "{}–{} {}".format(minimum, maximum, currency)
+            value = "{}–{}{}".format(minimum, maximum, suffix)
         elif minimum is not None:
-            value = "from {} {}".format(minimum, currency)
+            value = "from {}{}".format(minimum, suffix)
         else:
-            value = value.get("label") or value.get("summary") or ""
+            value = value.get("label") or value.get("summary") or value.get("compensationTierSummary") or ""
     text = plain(value)
     if text.casefold() in {"", "keine_angaben", "keine angaben", "not disclosed", "n/a", "none"}:
         return None

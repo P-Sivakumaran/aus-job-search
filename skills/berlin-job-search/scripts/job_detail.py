@@ -120,7 +120,8 @@ def jsonld_detail(data: dict[str, Any], url: str) -> dict[str, Any]:
             minimum, maximum = amount.get("minValue"), amount.get("maxValue")
             unit = amount.get("unitText")
             salary_text = "{}{}{}".format(minimum or "", "–" if minimum and maximum else "", maximum or "")
-            salary_text = "{} {} {}".format(salary_text, salary.get("currency", "EUR"), unit or "").strip()
+            salary_text = "{} {} {}".format(salary_text, salary.get("currency") or "", unit or "").strip()
+            salary_text = re.sub(r"\s+", " ", salary_text)
         else:
             salary_text = value_text(amount)
     salary_text = numeric_salary_text(salary_text)
