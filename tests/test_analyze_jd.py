@@ -4,7 +4,7 @@ from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "skills" / "berlin-job-search" / "scripts"
+SCRIPTS = Path(__file__).resolve().parents[1] / "skills" / "aus-job-search" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 from _thresholds import VISA_KEYS, official_amounts

@@ -3,7 +3,7 @@ description: Set up your job search in Germany (goals, city, permit, languages, 
 argument-hint: "[optional: role and city, e.g. 'nurse in Hamburg']"
 ---
 
-Use the berlin-job-search skill (`skills/berlin-job-search/SKILL.md`) to set up the user's job search.
+Use the aus-job-search skill (`skills/aus-job-search/SKILL.md`) to set up the user's job search.
 
 1. If `job-search/profile.yml` already exists, summarise it in 3 lines and ask what to change. Otherwise run the skill's "Step 0: Know the user" intake: at most 2 questions per turn, in plain language, and fill `assets/profile.template.yml` into `job-search/profile.yml`.
 2. Ask for the CV (a file path, pasted text, or a LinkedIn "Save to PDF" export). Turn it into `job-search/cv.md` and have the user confirm the facts. Never add anything that isn't in their material.

@@ -2,7 +2,7 @@
 
 Annual reference figures. **Calculated** rows are for planning until confirmed by the competent authority. An official row with a future effective date does not apply yet.
 
-<!-- Refresh with: python3 skills/berlin-job-search/scripts/_thresholds.py -->
+<!-- Refresh with: python3 skills/aus-job-search/scripts/_thresholds.py -->
 
 | Effective from | Threshold | Amount | Status | Source |
 |---|---|---:|---|---|

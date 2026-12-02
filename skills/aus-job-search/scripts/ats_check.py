@@ -131,7 +131,9 @@ def extract_text(path: Path) -> tuple[str, Optional[int]]:
         return extracted + ("\nPhoto: present" if has_photo else ""), None
     if suffix == ".md":
         return strip_markdown(text), None
-    raise ValueError("document must have an .md, .html, or .pdf extension")
+    if suffix == ".txt":
+        return text, None
+    raise ValueError("document must have an .md, .txt, .html, or .pdf extension")
 
 
 def parse_endpoint(value: str, *, is_end: bool) -> tuple[int, str]:
@@ -408,7 +410,7 @@ def format_markdown(summary: dict[str, Any]) -> str:
 
 def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Check an application document for ATS readability and completeness.")
-    parser.add_argument("document", metavar="DOC(.md|.html|.pdf)")
+    parser.add_argument("document", metavar="DOC(.md|.txt|.html|.pdf)")
     parser.add_argument("--type", choices=("cv", "letter"), default="cv")
     parser.add_argument("--jd", help="Fictional or target job-description file for keyword derivation")
     parser.add_argument("--keywords", help="Comma-separated target keywords")

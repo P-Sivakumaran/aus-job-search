@@ -1,6 +1,6 @@
 # Berlin Job Search
 
-This repository contains the local-first Berlin Job Search skill and tools for Berlin and the rest of Germany. The canonical skill is `skills/berlin-job-search/SKILL.md`; follow it for job-search requests.
+This repository contains the local-first Berlin Job Search skill and tools for Berlin and the rest of Germany. The canonical skill is `skills/aus-job-search/SKILL.md`; follow it for job-search requests.
 
 ## User data and safety
 

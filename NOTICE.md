@@ -6,10 +6,10 @@ This project adapts German-market language, negotiation, interview-story and app
 
 Adapted portions appear in:
 
-- `skills/berlin-job-search/references/glossary.md` — German employment-market terminology
-- `skills/berlin-job-search/references/salary-and-compensation.md` — negotiation scripts
-- `skills/berlin-job-search/references/applications-germany.md` — application guardrails
-- `skills/berlin-job-search/references/interviews-and-offers.md` — STAR+R story framework and contract-terms guidance
+- `skills/aus-job-search/references/glossary.md` — German employment-market terminology
+- `skills/aus-job-search/references/salary-and-compensation.md` — negotiation scripts
+- `skills/aus-job-search/references/applications-germany.md` — application guardrails
+- `skills/aus-job-search/references/interviews-and-offers.md` — STAR+R story framework and contract-terms guidance
 
 The material is rewritten in English and generalized beyond AI roles.
 
@@ -39,7 +39,7 @@ SOFTWARE.
 
 ## job-client / Daily Berlin Jobs
 
-ATS endpoint patterns, public-board parsing, the LinkedIn guest parser and the starter company catalog in `skills/berlin-job-search/scripts/search.py`, `skills/berlin-job-search/scripts/linkedin.py` and `skills/berlin-job-search/assets/companies.json` are informed by [job-client / Daily Berlin Jobs](https://github.com/umutyesildal/daily-berlin-jobs), © 2026 Umut Yesildal, MIT License. This project reimplements the interfaces with the standard library; it includes neither the original project nor private configuration.
+ATS endpoint patterns, public-board parsing, the LinkedIn guest parser and the starter company catalog in `skills/aus-job-search/scripts/search.py`, `skills/aus-job-search/scripts/linkedin.py` and `skills/aus-job-search/assets/companies.json` are informed by [job-client / Daily Berlin Jobs](https://github.com/umutyesildal/daily-berlin-jobs), © 2026 Umut Yesildal, MIT License. This project reimplements the interfaces with the standard library; it includes neither the original project nor private configuration.
 
 ```text
 MIT License
@@ -71,13 +71,13 @@ LinkedIn guest-card/detail parsing and request mapping, Freehire query mapping a
 
 Adapted documentation appears in:
 
-- `skills/berlin-job-search/references/api-sources.md`
-- `skills/berlin-job-search/references/browser-search.md`
-- `skills/berlin-job-search/references/job-sources.md`
-- `skills/berlin-job-search/references/application-review.md`
-- `skills/berlin-job-search/references/mock-interview.md`
-- `skills/berlin-job-search/scripts/tracker.py`
-- `skills/berlin-job-search/scripts/report.py`
+- `skills/aus-job-search/references/api-sources.md`
+- `skills/aus-job-search/references/browser-search.md`
+- `skills/aus-job-search/references/job-sources.md`
+- `skills/aus-job-search/references/application-review.md`
+- `skills/aus-job-search/references/mock-interview.md`
+- `skills/aus-job-search/scripts/tracker.py`
+- `skills/aus-job-search/scripts/report.py`
 - `tests/test_linkedin.py`
 - `tests/test_search.py`
 

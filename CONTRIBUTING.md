@@ -13,7 +13,7 @@ python3 tools/validate_skill.py
 
 ## Add a company board
 
-Add a fictional or public company entry to `skills/berlin-job-search/assets/companies.json`. Use the conventions of nearby entries:
+Add a fictional or public company entry to `skills/aus-job-search/assets/companies.json`. Use the conventions of nearby entries:
 
 - `name`: company display name.
 - `ats`: one of `greenhouse`, `lever`, `ashby`, `personio`, `smartrecruiters`, `recruitee`, `workable` or `join`.

@@ -3,7 +3,7 @@ description: Check one job posting against your profile (German requirement, vis
 argument-hint: "<job URL, BA reference number, or pasted job text>"
 ---
 
-Use the berlin-job-search skill (`skills/berlin-job-search/SKILL.md`), "Evaluate workflow".
+Use the aus-job-search skill (`skills/aus-job-search/SKILL.md`), "Evaluate workflow".
 
 1. Get the posting with `scripts/job_detail.py`, or `scripts/analyze_jd.py -` for pasted text. If the page needs a login (for example LinkedIn), ask the user to paste the text.
 2. Report the integrity check first if it flags anything.

@@ -13,7 +13,7 @@ from argparse import Namespace
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "skills" / "berlin-job-search" / "scripts"
+SCRIPTS = ROOT / "skills" / "aus-job-search" / "scripts"
 SCRIPT = SCRIPTS / "tracker.py"
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 sys.path.insert(0, str(SCRIPTS))

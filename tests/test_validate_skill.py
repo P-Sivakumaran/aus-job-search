@@ -17,11 +17,11 @@ class SkillValidationTests(unittest.TestCase):
     def setUp(self):
         with contextlib.ExitStack() as cleanup:
             self.root = Path(cleanup.enter_context(tempfile.TemporaryDirectory())).resolve()
-            self.skill = self.root / "skills" / "berlin-job-search"
+            self.skill = self.root / "skills" / "aus-job-search"
             self.skill_path = self.skill / "SKILL.md"
             self.version = "9.8.7"
             self.frontmatter = (
-                "---\nname: berlin-job-search\ndescription: Fictional validation fixture\n"
+                "---\nname: aus-job-search\ndescription: Fictional validation fixture\n"
                 "metadata:\n  version: '9.8.7'\n---\n"
             )
             manifests = tuple(self.root / path.relative_to(ROOT) for path in validate_skill.MANIFESTS)
@@ -38,7 +38,7 @@ class SkillValidationTests(unittest.TestCase):
     def write_valid_skill_tree(self):
         self.write_file(self.skill_path, self.frontmatter + "See references/example.md.\n")
         self.write_file(self.skill / "references" / "example.md", "Fictional job-search notes.\n")
-        self.write_file(self.root / "README.md", "[Skill](skills/berlin-job-search/SKILL.md#usage)\n")
+        self.write_file(self.root / "README.md", "[Skill](skills/aus-job-search/SKILL.md#usage)\n")
         for path in validate_skill.MANIFESTS:
             if path.name == ".mcp.json":
                 manifest = {"mcpServers": {"example": {"type": "http", "url": "https://mcp.example/mcp"}}}
@@ -48,9 +48,9 @@ class SkillValidationTests(unittest.TestCase):
                 manifest = {"version": self.version}
             self.write_file(path, json.dumps(manifest))
         for client in (".agents", ".claude"):
-            link = self.root / client / "skills" / "berlin-job-search"
+            link = self.root / client / "skills" / "aus-job-search"
             link.parent.mkdir(parents=True)
-            link.symlink_to("../../skills/berlin-job-search", target_is_directory=True)
+            link.symlink_to("../../skills/aus-job-search", target_is_directory=True)
 
     def test_main_accepts_valid_repository(self):
         self.write_valid_skill_tree()
@@ -69,7 +69,7 @@ class SkillValidationTests(unittest.TestCase):
         self.write_file(self.root / ".mcp.json", json.dumps({
             "mcpServers": {"example": {"type": "http", "url": "http://mcp.example/mcp"}},
         }))
-        (self.root / ".agents" / "skills" / "berlin-job-search").unlink()
+        (self.root / ".agents" / "skills" / "aus-job-search").unlink()
         for path in (self.root / "notes.txt", self.root / "dist" / "ignored.txt"):
             self.write_file(path, "/".join(("", "Users", "fictional", "example.txt")))
         self.write_file(self.root / "README.md", "[Escaping link](../outside.md)\n")
@@ -83,7 +83,7 @@ class SkillValidationTests(unittest.TestCase):
             ".claude-plugin/marketplace.json: plugin version must match SKILL.md",
             ".codex-plugin/plugin.json: invalid or missing JSON",
             ".mcp.json: example must use http, sse, or ws and an absolute https URL",
-            ".agents/skills/berlin-job-search must resolve to skills/berlin-job-search",
+            ".agents/skills/aus-job-search must resolve to skills/aus-job-search",
             "notes.txt contains a local machine path",
             "README.md:1 link escapes repository: ../outside.md",
         ):
@@ -94,14 +94,14 @@ class SkillValidationTests(unittest.TestCase):
     def test_main_rejects_missing_or_unclosed_frontmatter(self):
         for contents, error in (
             ("# Example skill\n", "must start with YAML frontmatter"),
-            ("---\nname: berlin-job-search\n", "has unclosed frontmatter"),
+            ("---\nname: aus-job-search\n", "has unclosed frontmatter"),
         ):
             with self.subTest(error=error):
                 self.write_file(self.skill_path, contents)
                 stderr = io.StringIO()
                 with contextlib.redirect_stderr(stderr):
                     self.assertEqual(validate_skill.main(), 1)
-                self.assertEqual(stderr.getvalue(), "ERROR: skills/berlin-job-search/SKILL.md " + error + "\n")
+                self.assertEqual(stderr.getvalue(), "ERROR: skills/aus-job-search/SKILL.md " + error + "\n")
 
 
 class ReadmeLinkTests(unittest.TestCase):

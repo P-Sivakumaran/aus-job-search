@@ -3,7 +3,7 @@ description: Show how your job search is going - funnel, response rates, sources
 argument-hint: "[optional: focus, e.g. 'which sources work best']"
 ---
 
-Use the berlin-job-search skill with `scripts/tracker.py stats` and `scripts/report.py`.
+Use the aus-job-search skill with `scripts/tracker.py stats` and `scripts/report.py`.
 
 1. Run `tracker.py stats` and summarise it in plain language: applications, response rate, interviews, offers, and what is due.
 2. Generate `job-search/report.html` with `report.py` and tell the user to open it in a browser.

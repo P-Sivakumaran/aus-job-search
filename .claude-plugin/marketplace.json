@@ -1,17 +1,17 @@
 {
-  "name": "berlin-job-search",
+  "name": "aus-job-search",
   "owner": {
     "name": "Umut Yesildal",
     "url": "https://github.com/umutyesildal"
   },
   "version": "0.2.0",
-  "description": "Search jobs in Berlin and across Germany with Germany-specific workflows and tools.",
+  "description": "Search jobs in Australian cities, and in Berlin and Germany, with local-first workflows and tools.",
   "plugins": [
     {
-      "name": "berlin-job-search",
+      "name": "aus-job-search",
       "source": "./",
       "version": "0.2.0",
-      "description": "Berlin Job Search: find work in Berlin and the rest of Germany with local-first tools and Germany-specific guidance.",
+      "description": "Australian Job Search: find work in Sydney, Melbourne and other Australian cities, with work-rights, sponsorship and super checks. Also covers Berlin and Germany.",
       "category": "productivity",
       "author": {
         "name": "Umut Yesildal",

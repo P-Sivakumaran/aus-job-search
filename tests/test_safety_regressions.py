@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch, MagicMock
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'skills/berlin-job-search/scripts'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'skills/aus-job-search/scripts'))
 import _common
 import search
 import report

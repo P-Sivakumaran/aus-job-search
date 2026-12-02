@@ -104,9 +104,9 @@ The separate CLI is `python3 scripts/linkedin.py search --location "Berlin, Germ
 Example low-volume session:
 
 ```sh
-python3 skills/berlin-job-search/scripts/linkedin.py search \
+python3 skills/aus-job-search/scripts/linkedin.py search \
   --location "Berlin, Germany" --query "data engineer" --days 7 --pages 1
-python3 skills/berlin-job-search/scripts/linkedin.py detail 4385092199
+python3 skills/aus-job-search/scripts/linkedin.py detail 4385092199
 ```
 <!-- linkedin-guest:end id=api-linkedin-section -->
 

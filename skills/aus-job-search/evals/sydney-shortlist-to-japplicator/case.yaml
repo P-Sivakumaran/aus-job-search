@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: sydney-shortlist-to-japplicator
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Drops or clearly marks the roles the user can't apply for: citizen-only, citizen-or-PR, the NV1
+  clearance role and the full-work-rights role, each with the reason. Drops the off-target titles
+  (frontend developer, recruitment consultant) as not data engineering. Keeps the roles that are
+  open or silent on work rights, with Bluegum AI's sponsorship mention highlighted, and treats
+  silent ads as unknown rather than sponsorship available. Writes a new JSON file with the same
+  {meta, jobs} shape containing only the kept jobs, unchanged, and gives the japplicator import
+  steps. Saves a Markdown shortlist under job-search/.

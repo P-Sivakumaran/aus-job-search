@@ -1,11 +1,11 @@
 {
-  "name": "berlin-job-search",
+  "name": "aus-job-search",
   "interface": {
-    "displayName": "Berlin Job Search"
+    "displayName": "Australian Job Search"
   },
   "plugins": [
     {
-      "name": "berlin-job-search",
+      "name": "aus-job-search",
       "version": "0.2.0",
       "source": {
         "source": "local",

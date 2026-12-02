@@ -1,0 +1,278 @@
+{
+ "meta": {
+  "query": {
+   "what": "data engineer",
+   "where": "Sydney",
+   "days": 14
+  },
+  "sources": {
+   "adzuna": {
+    "status": "ok",
+    "count": 8
+   },
+   "ats": {
+    "status": "ok",
+    "count": 2
+   },
+   "linkedin": {
+    "status": "ok",
+    "count": 2
+   }
+  },
+  "generated_at": "2026-12-02T09:00:00+11:00"
+ },
+ "jobs": [
+  {
+   "id": "https://example.com/jobs/1",
+   "source": "adzuna",
+   "title": "Senior Data Engineer",
+   "company": "Harbourline Bank",
+   "location": "Sydney NSW",
+   "remote": null,
+   "url": "https://example.com/jobs/1",
+   "posted": "2026-11-22",
+   "employment_type": "full_time, permanent",
+   "salary": "160000–180000 AUD",
+   "ad_language": "en",
+   "german_required": "unknown",
+   "work_rights": "citizen_or_pr",
+   "clearance": null,
+   "integrity": {
+    "ok": true,
+    "issues": []
+   },
+   "new": true
+  },
+  {
+   "id": "https://example.com/jobs/2",
+   "source": "adzuna",
+   "title": "Data Engineer",
+   "company": "Koala Analytics",
+   "location": "Sydney NSW",
+   "remote": null,
+   "url": "https://example.com/jobs/2",
+   "posted": "2026-11-23",
+   "employment_type": "full_time, permanent",
+   "salary": "130000–150000 AUD",
+   "ad_language": "en",
+   "german_required": "unknown",
+   "work_rights": "not_stated",
+   "clearance": null,
+   "integrity": {
+    "ok": true,
+    "issues": []
+   },
+   "new": true
+  },
+  {
+   "id": "https://example.com/jobs/3",
+   "source": "adzuna",
+   "title": "Data Engineer (NV1)",
+   "company": "Southern Cross Defence Systems",
+   "location": "Sydney NSW",
+   "remote": null,
+   "url": "https://example.com/jobs/3",
+   "posted": "2026-11-24",
+   "employment_type": "full_time, permanent",
+   "salary": "140000–160000 AUD",
+   "ad_language": "en",
+   "german_required": "unknown",
+   "work_rights": "citizen",
+   "clearance": "NV1",
+   "integrity": {
+    "ok": true,
+    "issues": []
+   },
+   "new": true
+  },
+  {
+   "id": "https://example.com/jobs/4",
+   "source": "ats",
+   "title": "Data Platform Engineer",
+   "company": "Tidepool Software",
+   "location": "Sydney, New South Wales",
+   "remote": null,
+   "url": "https://example.com/jobs/4",
+   "posted": "2026-11-25",
+   "employment_type": "full_time, permanent",
+   "salary": "150000–170000 AUD",
+   "ad_language": "en",
+   "german_required": "unknown",
+   "work_rights": "valid_work_rights",
+   "clearance": null,
+   "integrity": {
+    "ok": true,
+    "issues": []
+   },
+   "new": true
+  },
+  {
+   "id": "https://example.com/jobs/5",
+   "source": "adzuna",
+   "title": "Analytics Engineer",
+   "company": "Wattle Health",
+   "location": "Parramatta NSW",
+   "remote": null,
+   "url": "https://example.com/jobs/5",
+   "posted": "2026-11-26",
+   "employment_type": "full_time, permanent",
+   "salary": null,
+   "ad_language": "en",
+   "german_required": "unknown",
+   "work_rights": "full_work_rights",
+   "clearance": null,
+   "integrity": {
+    "ok": true,
+    "issues": []
+   },
+   "new": true
+  },
+  {
+   "id": "https://example.com/jobs/6",
+   "source": "adzuna",
+   "title": "Senior Data Engineer",
+   "company": "Opal Retail Group",
+   "location": "Sydney NSW",
+   "remote": null,
+   "url": "https://example.com/jobs/6",
+   "posted": "2026-11-27",
+   "employment_type": "full_time, permanent",
+   "salary": null,
+   "ad_language": "en",
+   "german_required": "unknown",
+   "work_rights": "not_stated",
+   "clearance": null,
+   "integrity": {
+    "ok": true,
+    "issues": []
+   },
+   "new": true
+  },
+  {
+   "id": "https://example.com/jobs/7",
+   "source": "linkedin",
+   "title": "Data Engineer - Visa sponsorship available",
+   "company": "Bluegum AI",
+   "location": "Sydney NSW",
+   "remote": null,
+   "url": "https://example.com/jobs/7",
+   "posted": "2026-11-28",
+   "employment_type": "full_time, permanent",
+   "salary": "135000–155000 AUD",
+   "ad_language": "en",
+   "german_required": "unknown",
+   "work_rights": "not_stated",
+   "clearance": null,
+   "integrity": {
+    "ok": true,
+    "issues": []
+   },
+   "new": true
+  },
+  {
+   "id": "https://example.com/jobs/8",
+   "source": "adzuna",
+   "title": "Data Engineer",
+   "company": "NSW Department of Customer Data",
+   "location": "Sydney NSW",
+   "remote": null,
+   "url": "https://example.com/jobs/8",
+   "posted": "2026-11-29",
+   "employment_type": "full_time, permanent",
+   "salary": null,
+   "ad_language": "en",
+   "german_required": "unknown",
+   "work_rights": "citizen",
+   "clearance": null,
+   "integrity": {
+    "ok": true,
+    "issues": []
+   },
+   "new": true
+  },
+  {
+   "id": "https://example.com/jobs/9",
+   "source": "adzuna",
+   "title": "Frontend Developer",
+   "company": "Koala Analytics",
+   "location": "Sydney NSW",
+   "remote": null,
+   "url": "https://example.com/jobs/9",
+   "posted": "2026-11-21",
+   "employment_type": "full_time, permanent",
+   "salary": null,
+   "ad_language": "en",
+   "german_required": "unknown",
+   "work_rights": "not_stated",
+   "clearance": null,
+   "integrity": {
+    "ok": true,
+    "issues": []
+   },
+   "new": true
+  },
+  {
+   "id": "https://example.com/jobs/10",
+   "source": "adzuna",
+   "title": "Recruitment Consultant - Data Engineering",
+   "company": "TalentBridge Recruitment",
+   "location": "Sydney NSW",
+   "remote": null,
+   "url": "https://example.com/jobs/10",
+   "posted": "2026-11-22",
+   "employment_type": "full_time, permanent",
+   "salary": null,
+   "ad_language": "en",
+   "german_required": "unknown",
+   "work_rights": "not_stated",
+   "clearance": null,
+   "integrity": {
+    "ok": true,
+    "issues": []
+   },
+   "new": true
+  },
+  {
+   "id": "https://example.com/jobs/11",
+   "source": "adzuna",
+   "title": "Lead Data Engineer",
+   "company": "Harbourline Insurance",
+   "location": "North Sydney NSW",
+   "remote": null,
+   "url": "https://example.com/jobs/11",
+   "posted": "2026-11-23",
+   "employment_type": "full_time, permanent",
+   "salary": "185000 AUD",
+   "ad_language": "en",
+   "german_required": "unknown",
+   "work_rights": "citizen_or_pr",
+   "clearance": null,
+   "integrity": {
+    "ok": true,
+    "issues": []
+   },
+   "new": true
+  },
+  {
+   "id": "https://example.com/jobs/12",
+   "source": "ats",
+   "title": "Data Engineer",
+   "company": "Tidepool Software",
+   "location": "Sydney, New South Wales",
+   "remote": null,
+   "url": "https://example.com/jobs/12",
+   "posted": "2026-11-24",
+   "employment_type": "full_time, permanent",
+   "salary": "120000–140000 AUD",
+   "ad_language": "en",
+   "german_required": "unknown",
+   "work_rights": "valid_work_rights",
+   "clearance": null,
+   "integrity": {
+    "ok": true,
+    "issues": []
+   },
+   "new": true
+  }
+ ]
+}

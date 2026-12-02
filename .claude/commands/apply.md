@@ -3,7 +3,7 @@ description: Write a tailored German Lebenslauf/Anschreiben or English CV/cover 
 argument-hint: "<job URL, tracker id, or company + role>"
 ---
 
-Use the berlin-job-search skill (`skills/berlin-job-search/SKILL.md`), "Apply workflow", and follow `references/application-review.md` exactly:
+Use the aus-job-search skill (`skills/aus-job-search/SKILL.md`), "Apply workflow", and follow `references/application-review.md` exactly:
 
 1. Make sure the job has been evaluated (run the evaluation first if not) and save the posting text.
 2. Writer pass from `job-search/cv.md` only, using the templates in `assets/`. Pick German or English format per the reference.

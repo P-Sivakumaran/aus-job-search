@@ -16,7 +16,7 @@ except ImportError:
     from _package_blocks import apply_guest_overrides
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL_NAME = "berlin-job-search"
+SKILL_NAME = "aus-job-search"
 SKILL_DIR = ROOT / "skills" / SKILL_NAME
 ICON_DIR = ROOT / "packaging" / "openai" / "assets"
 OVERRIDES_FILE = ROOT / "packaging" / "openai" / "overrides" / "linkedin.json"
@@ -315,7 +315,7 @@ def package_openai(output: Path = DEFAULT_OUTPUT) -> tuple[Path, int, int]:
 
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="berlin-job-search-openai-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="aus-job-search-openai-") as temporary:
         staging = Path(temporary)
         package_root = staging / SKILL_NAME
         skill_copy = package_root / "skills" / SKILL_NAME
@@ -376,7 +376,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument(
         "--out",
         default=str(DEFAULT_OUTPUT),
-        help="Output ZIP path (default: dist/berlin-job-search-openai.zip)",
+        help="Output ZIP path (default: dist/aus-job-search-openai.zip)",
     )
     args = parser.parse_args(argv)
     try:
