@@ -8,7 +8,7 @@ from pathlib import Path
 from _package_blocks import strip_guest_markers
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL_NAME = "berlin-job-search"
+SKILL_NAME = "aus-job-search"
 SKILL_DIR = ROOT / "skills" / SKILL_NAME
 DEFAULT_OUTPUT = ROOT / "dist" / (SKILL_NAME + "-skill.zip")
 MAX_UPLOAD_BYTES = 30 * 1024 * 1024
@@ -41,7 +41,7 @@ def package_skill(output: Path = DEFAULT_OUTPUT) -> tuple[Path, int, int]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Package the complete canonical Berlin Job Search skill.")
-    parser.add_argument("--out", default=str(DEFAULT_OUTPUT), help="Output zip path (default: dist/berlin-job-search-skill.zip)")
+    parser.add_argument("--out", default=str(DEFAULT_OUTPUT), help="Output zip path (default: dist/aus-job-search-skill.zip)")
     args = parser.parse_args(argv)
     try:
         path, files, size = package_skill(Path(args.out))

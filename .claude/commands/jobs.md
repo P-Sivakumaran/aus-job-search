@@ -3,7 +3,7 @@ description: Search current jobs in Berlin or anywhere in Germany and get a scor
 argument-hint: "<role> [in <city>] [remote] [english only] [new only]"
 ---
 
-Use the berlin-job-search skill (`skills/berlin-job-search/SKILL.md`), "Search workflow".
+Use the aus-job-search skill (`skills/aus-job-search/SKILL.md`), "Search workflow".
 
 - Parse the request: role, city (empty = Germany-wide), remote, English-only, only new since last time, time window (default 14 days).
 - Read `job-search/profile.yml` if it exists and apply its preferences and dealbreakers. Don't block on a missing profile.

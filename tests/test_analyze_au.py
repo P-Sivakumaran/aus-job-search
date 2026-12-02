@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skills" / "berlin-job-search" / "scripts"))
+sys.path.insert(0, str(ROOT / "skills" / "aus-job-search" / "scripts"))
 
 from analyze_au import work_rights
 from analyze_jd import analyze

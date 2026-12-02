@@ -1,8 +1,8 @@
 {
-  "name": "berlin-job-search",
-  "displayName": "Berlin Job Search",
+  "name": "aus-job-search",
+  "displayName": "Australian Job Search",
   "version": "0.2.0",
-  "description": "Job-search coach for Berlin and the rest of Germany: search live postings, check German-language and Blue Card salary requirements, write a German Lebenslauf or English CV, practise interviews and track applications.",
+  "description": "Job-search coach for Australian cities: search live postings, check work rights, clearance and 482 sponsorship salary thresholds, compare pay with super, write an Australian résumé or selection criteria, export shortlists to japplicator, practise interviews and track applications. Also covers Berlin and Germany.",
   "author": {
     "name": "Umut Yesildal",
     "url": "https://github.com/umutyesildal"
@@ -11,6 +11,9 @@
   "repository": "https://github.com/umutyesildal/berlin-job-search",
   "license": "MIT",
   "keywords": [
+    "australia",
+    "sydney",
+    "melbourne",
     "germany",
     "berlin",
     "job-search",
@@ -19,7 +22,7 @@
     "blue-card"
   ],
   "skills": [
-    "./skills/berlin-job-search"
+    "./skills/aus-job-search"
   ],
   "commands": [
     "./.claude/commands/"

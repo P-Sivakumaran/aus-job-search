@@ -1,7 +1,7 @@
 {
-  "name": "berlin-job-search",
+  "name": "aus-job-search",
   "version": "0.2.0",
-  "description": "Berlin Job Search: find work in Berlin and the rest of Germany with local-first tools and Germany-specific guidance.",
+  "description": "Australian Job Search: find work in Sydney, Melbourne and other Australian cities, with work-rights, sponsorship and super checks. Also covers Berlin and Germany.",
   "author": {
     "name": "Umut Yesildal",
     "url": "https://github.com/umutyesildal"
@@ -17,6 +17,6 @@
     "application"
   ],
   "skills": [
-    "./skills/berlin-job-search"
+    "./skills/aus-job-search"
   ]
 }

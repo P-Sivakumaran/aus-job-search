@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "berlin-job-search"
+NAME = "aus-job-search"
 SKILL = ROOT / "skills" / NAME
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 RESOURCE_RE = re.compile(r"(?<![\w.-])(?:references|assets|scripts)/[A-Za-z0-9_.@/-]+")
@@ -56,7 +56,7 @@ def validate_skill(version: str) -> list[str]:
     name, description = fields.get("name", ""), fields.get("description", "")
     errors = []
     if name != NAME or not NAME_RE.fullmatch(name):
-        errors.append("SKILL.md name must match the berlin-job-search directory")
+        errors.append("SKILL.md name must match the aus-job-search directory")
     if not description or len(description) > 1024:
         errors.append("SKILL.md description must be present and at most 1024 characters")
     if len(text.splitlines()) > 500:
@@ -98,9 +98,9 @@ def validate_manifests(version: str) -> list[str]:
 
 def validate_symlinks() -> list[str]:
     target = SKILL.resolve()
-    links = (".agents/skills/berlin-job-search", ".claude/skills/berlin-job-search")
+    links = (".agents/skills/aus-job-search", ".claude/skills/aus-job-search")
     return [
-        "{} must resolve to skills/berlin-job-search".format(name)
+        "{} must resolve to skills/aus-job-search".format(name)
         for name in links
         if not (ROOT / name).is_symlink() or (ROOT / name).resolve() != target
     ]

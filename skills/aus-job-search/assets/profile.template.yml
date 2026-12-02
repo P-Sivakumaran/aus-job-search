@@ -5,7 +5,12 @@ locations:
   radius_km: 25
   relocate: null # true | false (confirm)
 remote_preference: null # remote | hybrid | onsite | any (confirm)
-citizenship: null # eu | non_eu | other (null = unknown)
+country: null # au | de (where the search is; null = ask)
+au_work_rights: null # citizen | permanent_resident | nz_citizen | temporary_visa | needs_sponsorship (confirm)
+au_visa: "" # e.g. "485 until 2028-03" (subclass and expiry only; never a grant number)
+security_clearance: null # none | baseline | nv1 | nv2 | pv
+salary_basis: null # base | package (what min_salary_gross_annual means; AU super)
+citizenship: null # eu | non_eu | other (null = unknown; Germany)
 residence_permit: ""
 german_level: "" # CEFR: A1-C2
 english_level: "" # CEFR: A1-C2

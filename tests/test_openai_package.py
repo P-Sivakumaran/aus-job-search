@@ -35,9 +35,9 @@ class CanonicalPackageCliTests(unittest.TestCase):
                 self.assertEqual(package_skill.main(["--out", str(output)]), 0)
             with zipfile.ZipFile(output) as archive:
                 self.assertCountEqual(archive.namelist(), [
-                    "berlin-job-search/SKILL.md", "berlin-job-search/asset.bin",
+                    "aus-job-search/SKILL.md", "aus-job-search/asset.bin",
                 ])
-                self.assertEqual(archive.read("berlin-job-search/asset.bin"), b"\x00\x01\xff")
+                self.assertEqual(archive.read("aus-job-search/asset.bin"), b"\x00\x01\xff")
             self.assertIn("(2 files, {} bytes)".format(output.stat().st_size), stdout.getvalue())
 
     def test_cli_returns_error_when_upload_limit_is_exceeded(self):
@@ -56,13 +56,13 @@ class OpenAIPackageTests(unittest.TestCase):
     def setUpClass(cls):
         cls.temporary = tempfile.TemporaryDirectory()
         cls.temp_dir = Path(cls.temporary.name)
-        cls.archive_path = cls.temp_dir / "berlin-job-search-openai.zip"
+        cls.archive_path = cls.temp_dir / "aus-job-search-openai.zip"
         package_openai.package_openai(cls.archive_path)
         cls.extract_dir = cls.temp_dir / "extracted"
         with zipfile.ZipFile(cls.archive_path) as archive:
             archive.extractall(cls.extract_dir)
-        cls.package_root = cls.extract_dir / "berlin-job-search"
-        cls.skill_root = cls.package_root / "skills" / "berlin-job-search"
+        cls.package_root = cls.extract_dir / "aus-job-search"
+        cls.skill_root = cls.package_root / "skills" / "aus-job-search"
 
     @classmethod
     def tearDownClass(cls):
@@ -93,33 +93,34 @@ class OpenAIPackageTests(unittest.TestCase):
         output = self.temp_dir / "canonical-skill.zip"
         package_skill.package_skill(output)
         with zipfile.ZipFile(output) as archive:
-            skill = archive.read("berlin-job-search/SKILL.md").decode("utf-8")
+            skill = archive.read("aus-job-search/SKILL.md").decode("utf-8")
         self.assertIn("The LinkedIn source uses logged-out guest pages", skill)
         self.assertNotIn("linkedin-links:", skill)
         self.assertNotIn("ready-made search links", skill)
 
     def test_canonical_sources_have_no_alternative_blocks_and_package_uses_overrides(self):
         canonical_files = [
-            ROOT / "skills" / "berlin-job-search" / "SKILL.md",
-            *(ROOT / "skills" / "berlin-job-search" / "references").glob("*.md"),
+            ROOT / "skills" / "aus-job-search" / "SKILL.md",
+            *(ROOT / "skills" / "aus-job-search" / "references").glob("*.md"),
         ]
         for path in canonical_files:
             self.assertNotIn("linkedin-links", path.read_text(encoding="utf-8"))
         with zipfile.ZipFile(self.archive_path) as archive:
             skill = archive.read(
-                "berlin-job-search/skills/berlin-job-search/SKILL.md"
+                "aus-job-search/skills/aus-job-search/SKILL.md"
             ).decode("utf-8")
             api_sources = archive.read(
-                "berlin-job-search/skills/berlin-job-search/references/api-sources.md"
+                "aus-job-search/skills/aus-job-search/references/api-sources.md"
             ).decode("utf-8")
             browser_search = archive.read(
-                "berlin-job-search/skills/berlin-job-search/references/browser-search.md"
+                "aus-job-search/skills/aus-job-search/references/browser-search.md"
             ).decode("utf-8")
             job_sources = archive.read(
-                "berlin-job-search/skills/berlin-job-search/references/job-sources.md"
+                "aus-job-search/skills/aus-job-search/references/job-sources.md"
             ).decode("utf-8")
         self.assertIn("provide ready-made search links the user can open themselves", skill)
-        self.assertIn("| Everything else | `ba,arbeitnow,ats` |", skill)
+        self.assertIn("picks the Australian sources (`ats,adzuna`)", skill)
+        self.assertNotIn("ats,linkedin,adzuna", skill)
         self.assertIn("LinkedIn is not an automated source here", api_sources)
         self.assertIn("Data analyst jobs in Berlin", browser_search)
         self.assertIn("search directly on LinkedIn's website", job_sources)
@@ -127,7 +128,7 @@ class OpenAIPackageTests(unittest.TestCase):
             self.assertIn("`{}`".format(tool_name), skill)
 
     def test_manifest_is_valid_and_uses_skill_version(self):
-        manifest_path = "berlin-job-search/.codex-plugin/plugin.json"
+        manifest_path = "aus-job-search/.codex-plugin/plugin.json"
         with zipfile.ZipFile(self.archive_path) as archive:
             manifest = json.loads(archive.read(manifest_path).decode("utf-8"))
         required = {
@@ -135,7 +136,7 @@ class OpenAIPackageTests(unittest.TestCase):
             "license", "keywords", "skills", "mcpServers", "interface", "extensions",
         }
         self.assertTrue(required.issubset(manifest))
-        self.assertEqual(manifest["name"], "berlin-job-search")
+        self.assertEqual(manifest["name"], "aus-job-search")
         self.assertEqual(manifest["version"], package_openai.skill_version())
         self.assertNotIn("email", manifest["author"])
         interface = manifest["interface"]
@@ -150,9 +151,9 @@ class OpenAIPackageTests(unittest.TestCase):
 
     def test_mcp_server_and_review_metadata_are_bundled(self):
         with zipfile.ZipFile(self.archive_path) as archive:
-            mcp_config = json.loads(archive.read("berlin-job-search/.mcp.json").decode("utf-8"))
+            mcp_config = json.loads(archive.read("aus-job-search/.mcp.json").decode("utf-8"))
             manifest = json.loads(
-                archive.read("berlin-job-search/.codex-plugin/plugin.json").decode("utf-8")
+                archive.read("aus-job-search/.codex-plugin/plugin.json").decode("utf-8")
             )
         self.assertEqual(
             mcp_config,
@@ -252,17 +253,17 @@ assert "linkedin" not in sys.modules
         with zipfile.ZipFile(self.archive_path) as archive:
             names = archive.namelist()
             top_level = {PurePosixPath(name).parts[0] for name in names}
-            self.assertEqual(top_level, {"berlin-job-search"})
+            self.assertEqual(top_level, {"aus-job-search"})
             self.assertFalse(any(PurePosixPath(name).name == "linkedin.py" for name in names))
-            self.assertIn("berlin-job-search/.mcp.json", names)
+            self.assertIn("aus-job-search/.mcp.json", names)
             build_data = archive.read(
-                "berlin-job-search/skills/berlin-job-search/assets/build.json"
+                "aus-job-search/skills/aus-job-search/assets/build.json"
             ).decode("utf-8")
             self.assertEqual(build_data, '{"disabled_sources":["linkedin"]}\n')
             build_config = json.loads(build_data)
             self.assertEqual(build_config, {"disabled_sources": ["linkedin"]})
             for name in package_openai.ICON_NAMES:
-                data = archive.read("berlin-job-search/assets/" + name)
+                data = archive.read("aus-job-search/assets/" + name)
                 self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
                 self.assertEqual(
                     (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")),

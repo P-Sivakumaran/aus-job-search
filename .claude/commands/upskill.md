@@ -3,7 +3,7 @@ description: Find the skills, certificates or language level holding you back, r
 argument-hint: "[optional: one job URL to analyse, or a target role]"
 ---
 
-Use the berlin-job-search skill, "Gap analysis" section.
+Use the aus-job-search skill, "Gap analysis" section.
 
 - With a job URL: fetch it (`scripts/job_detail.py`), compare it against `job-search/cv.md`, and list the gaps (blocker vs nice-to-have).
 - Without one: collect the gaps from `job-search/reports/*.md` and the top-scored jobs in recent `job-search/searches/*.json`, then rank them by how often they appear, weighted by job score.

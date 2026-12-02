@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-SKILL = Path(__file__).resolve().parents[1] / "skills" / "berlin-job-search"
+SKILL = Path(__file__).resolve().parents[1] / "skills" / "aus-job-search"
 sys.path.insert(0, str(SKILL / "scripts"))
 
 from _thresholds import REQUIRED_KEYS, load_thresholds, official_amounts, render_reference
