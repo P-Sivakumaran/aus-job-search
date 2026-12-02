@@ -1,0 +1,16 @@
+Senior Backend Engineer (Payments) – Brisbane, QLD (Hybrid)
+Paddock Pay
+
+We're a Brisbane fintech processing card and PayTo payments for 40,000 Australian small businesses.
+
+You will:
+- Design and run Go services on AWS (EKS, RDS PostgreSQL)
+- Own reliability of our settlement and reconciliation systems
+- Mentor engineers and lead incident reviews
+
+You have:
+- 5+ years backend engineering, ideally payments
+- Go, PostgreSQL, event streaming (Kafka or similar)
+- Experience leading small teams
+
+Salary: $165,000 – $185,000 + super. Visa sponsorship available for the right candidate.

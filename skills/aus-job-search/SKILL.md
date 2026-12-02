@@ -125,7 +125,8 @@ These facts change everything in Australia:
 4. **Check work rights.** Every job carries `work_rights` (`citizen`, `citizen_or_pr`,
    `full_work_rights`, `valid_work_rights`, `not_stated`) and `clearance`. Compare with the user's
    status (`references/au-work-rights-and-visas.md`). Mark jobs they can't apply for and say why;
-   don't hide them silently.
+   don't hide them silently. For someone with no Australian visa yet, "full" and "valid" work
+   rights are both closed, because each needs a visa they don't hold.
 5. **Filter for relevance, then against the profile.** Drop every job whose title isn't the
    target role or a close variant, and say how many you dropped. Flag recruitment-agency ads; don't
    hide them, but the user should know the real employer.

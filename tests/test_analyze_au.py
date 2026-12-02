@@ -97,6 +97,15 @@ class SalaryAndVisaTests(unittest.TestCase):
         self.assertIsNone(analyze("OTE up to $180,000 + super.", as_of=AS_OF)["au_visa_salary_check"])
         self.assertIsNone(analyze("Daily rate $900 per day.", as_of=AS_OF)["au_visa_salary_check"])
 
+    def test_company_name_on_another_line_is_not_pay_context(self):
+        # Live-shaped ad: "Paddock Pay" heading, then a customer count, then the real salary.
+        text = ("Senior Backend Engineer - Brisbane\nPaddock Pay\n\n"
+                "We process payments for 40,000 Australian small businesses.\n\n"
+                "Salary: $165,000 - $185,000 + super.")
+        result = analyze(text, as_of=AS_OF)
+        self.assertEqual((result["salary"]["min"], result["salary"]["currency"]), (165000, "AUD"))
+        self.assertTrue(result["au_visa_salary_check"]["specialist_skills"])
+
     def test_euro_ads_are_unchanged(self):
         result = analyze("Bruttojahresgehalt 60.000 € - 70.000 €.", as_of=AS_OF)
         self.assertEqual(result["salary"]["currency"], "EUR")

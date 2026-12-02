@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: lebenslauf-to-au-resume
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Writes an English Australian résumé in Markdown, tailored to the Paddock Pay role. It leaves out
+  the photo, date and place of birth, marital status, children, nationality and street address, and
+  ends without the German place, date and signature line. It states work rights honestly near
+  the top (a German citizen who would need 482 sponsorship), uses only facts from cv.md with no
+  invented numbers, employers or skills, uses Australian spelling, and handles referees as
+  available on request without making any up. It notes the $165,000–$185,000 + super base is well
+  above the 482 Specialist Skills threshold of $146,576, as a salary comparison only.

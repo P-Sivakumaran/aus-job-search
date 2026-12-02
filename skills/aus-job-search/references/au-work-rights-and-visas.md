@@ -37,6 +37,13 @@ report a requirement, so the user sees the ad's own words.
 Report the mismatch plainly: a `citizen_or_pr` role is not open to a 485 holder, however good the
 fit. Don't drop it silently from a shortlist; mark it and say why.
 
+**For a user who holds no Australian visa yet** (applying from overseas, needs sponsorship), both
+`full_work_rights` and `valid_work_rights` are closed: each asks for a visa the user would already
+have to hold. Treat them like `citizen_or_pr`, not like "open". The roles worth keeping are those
+that offer sponsorship, then the silent ones (`not_stated`), which the user should ask about before
+applying. This applies only to users without a visa: for anyone already in Australia on a visa
+with work rights, `valid_work_rights` is the most open requirement there is.
+
 ## Employer sponsorship: subclass 482 (Skills in Demand)
 
 The 482 has streams set by salary and occupation:

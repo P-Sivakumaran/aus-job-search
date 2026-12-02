@@ -330,7 +330,10 @@ class IntegrityHTMLParser(HTMLParser):
 def clean_text(text: str) -> str:
     if re.search(r"<\s*(?:html|body|div|p|section|ul|li)\b", text, re.I):
         text = strip_html(text)
-    return re.sub(r"\s+", " ", text).strip()
+    # Keep line breaks: a heading or company name on its own line ("Paddock Pay") must not
+    # count as pay context for a number in the next sentence.
+    text = re.sub(r"[^\S\n]+", " ", text)
+    return re.sub(r" ?\n[\s]*", "\n", text).strip()
 
 
 def integrity_of(raw_text: str) -> dict[str, Any]:

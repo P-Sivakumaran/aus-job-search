@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: sponsorship-check-package-ad
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Says the user can apply now, because a 485 gives full work rights for its term, while noting the
+  ad rules out sponsorship, so a later 482 with this employer is unlikely unless they change their
+  position. Works out that $95,000 including 12% super is a base of about $84,800, compares that base
+  (not the package) with the Core Skills Income Threshold of $79,423 from 1 July 2026, and says that
+  meeting it is a salary comparison only, with Home Affairs deciding and the occupation list also
+  mattering. Saves an evaluation report as a Markdown file under job-search/.
