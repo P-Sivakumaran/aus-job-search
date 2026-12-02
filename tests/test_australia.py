@@ -10,7 +10,7 @@ SCRIPTS = ROOT / "skills" / "berlin-job-search" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 import search
-from _common import city_alias, city_location_matches, linkedin_location_and_geo_id, location_country
+from _common import salary_text, city_alias, city_location_matches, linkedin_location_and_geo_id, location_country
 from search import (
     AU_DEFAULT_SOURCES,
     DEFAULT_COMPANIES_AU,
@@ -227,6 +227,45 @@ class LimitFairShareTests(unittest.TestCase):
 
     def test_no_truncation_means_no_change(self):
         self.assertEqual(len(self.run_limited(100)), 60)
+
+
+class AshbyCompensationTests(unittest.TestCase):
+    # Shape from the live Ashby posting API (Airwallex, AU - Sydney, 2026-12-02).
+    COMPENSATION = {
+        "compensationTierSummary": "$150K – $250K • Offers Equity • Offers Bonus",
+        "summaryComponents": [
+            {"compensationType": "Salary", "interval": "1 YEAR", "currencyCode": "AUD",
+             "minValue": 150000, "maxValue": 250000},
+            {"compensationType": "EquityPercentage", "interval": "NONE", "currencyCode": None,
+             "minValue": None, "maxValue": None},
+        ],
+    }
+
+    def test_salary_component_is_used(self):
+        self.assertEqual(salary_text(self.COMPENSATION), "150000–250000 AUD")
+
+    def test_stated_currency_is_kept_as_given(self):
+        comp = {"summaryComponents": [dict(self.COMPENSATION["summaryComponents"][0], currencyCode="USD")]}
+        self.assertEqual(salary_text(comp), "150000–250000 USD")
+
+    def test_non_yearly_pay_says_its_period(self):
+        comp = {"summaryComponents": [{"compensationType": "Salary", "interval": "1 MONTH",
+                                       "currencyCode": "AUD", "minValue": 9000, "maxValue": 11000}]}
+        self.assertEqual(salary_text(comp), "9000–11000 AUD per month")
+
+    def test_summary_text_is_the_fallback(self):
+        self.assertEqual(salary_text({"compensationTierSummary": "$150K – $250K"}), "$150K – $250K")
+
+    def test_equity_only_gives_no_salary(self):
+        comp = {"compensationTierSummary": "Offers Equity",
+                "summaryComponents": [self.COMPENSATION["summaryComponents"][1]]}
+        self.assertIsNone(salary_text(comp))
+
+    def test_ashby_jobs_carry_the_salary(self):
+        payload = {"jobs": [{"title": "Engineer", "location": "AU - Sydney", "jobUrl": "https://jobs.ashbyhq.com/a/1",
+                             "publishedAt": "2026-12-01", "compensation": self.COMPENSATION}]}
+        jobs = search.parse_ashby(payload, {"name": "Airwallex"})
+        self.assertEqual(jobs[0]["salary"], "150000–250000 AUD")
 
 
 class AustralianOutputTests(unittest.TestCase):
